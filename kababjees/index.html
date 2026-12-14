@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kababjees Fried Chicken</title>
+<link rel="icon" type="kababjees" href="../images/icon.webp">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-light">
+
+<!-- ===== TOP BAR - PURA BOOTSTRAP SE BANA HUA ===== -->
+<nav class="navbar navbar-expand-lg bg-white top-bar py-2 sticky-top">
+  <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+
+<!--CHANGE LOCATION - Bootstrap Dropdown -->
+    <div class="dropdown">
+      <button class="btn btn-outline-secondary rounded-pill fw-semibold dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+        <i class="bi bi-geo-alt-fill text-danger"></i>
+        <span id="selectedLocation">Change Location</span>
+      </button>
+
+      <ul class="dropdown-menu">
+        <li><a class="dropdown-item location-option" href="#">Teen Talwar</a></li>
+        <li><a class="dropdown-item location-option" href="#">Do Talwar</a></li>
+        <li><a class="dropdown-item location-option" href="#">Federal B Area</a></li>
+        <li><a class="dropdown-item location-option" href="#">North Karachi</a></li>
+        <li><a class="dropdown-item location-option" href="#">New Karachi</a></li>
+        <li><a class="dropdown-item location-option" href="#">Karimabad</a></li>
+        <li><a class="dropdown-item location-option" href="#">Gulshan-e-Iqbal</a></li>
+      </ul>
+    </div>
+    <div class="divider d-none d-lg-block"></div>
+
+    <!-- 3. CONTACT US  -->
+    <div class="d-flex align-items-center gap-2">
+      <i class="bi bi-phone fs-2 text-danger"></i>
+      <div class="lh-1">
+        <p class="fw-bold mb-1 small">Contact Us</p>
+        <p class="text-muted mb-0" style="font-size:12px;">021-111-666-111</p>
+      </div>
+    </div>
+
+    <div class="divider d-none d-lg-block"></div>
+
+    <!-- CHICKEN IMAGE -->
+    <img src="../images/kfc.webp" class="chicken-img" alt="Chicken">
+
+   <!-- SUBMIT COMPLAINT  -->
+<a href="../complain.form/index.html" class="btn btn-complaint rounded-pill fw-bold px-3">Submit Your Complaint</a>
+<button class="btn btn-warning ms-3 fw-bold">🛒 Cart (0)</button>
+</nav>
+<!-- navbar end  -->
+
+<!-- kababjees fried chicken image  -->
+ <img src="../images/kababjeesfriedchicken.webp" class="kababjees-image" alt="kababjees fried chicken">
+
+  <!-- CATEGORY SLIDER -->
+<div class="container my-3">
+  <div class="cat-slider-wrap position-relative">
+    <button class="cat-btn cat-prev" onclick="scrollCat(-1)">❮</button>
+
+    <div class="cat-slider" id="catSlider">
+      <a href="#green-range" class="cat-item">
+        <img src="../images/green range.webp" alt="Green Range">
+        <span>THE Green Range</span>
+      </a>
+
+      <a href="#sando" class="cat-item">
+        <img src="../images/sandoburger.webp" alt="Sando">
+        <span>Sando</span>
+      </a>
+
+      <a href="#exclusive-deals" class="cat-item">
+        <img src="../images/exclusivedeals.webp" alt="Exclusive Deals">
+        <span>Exclusive Deals</span>
+      </a>
+
+      <a href="#bucket" class="cat-item">
+        <img src="../images/fambucket.jpg" alt="Bucket">
+        <span>Bucket</span>
+      </a>
+
+      <a href="#meals" class="cat-item">
+        <img src="../images/mealdeals.webp" alt="Meals">
+        <span>Meals</span>
+      </a>
+
+      <a href="#arabic" class="cat-item">
+        <img src="../images/arabicdelicacies.webp" alt="Arabic">
+        <span>Arabic Delicacies</span>
+      </a>
+
+      <a href="#premium" class="cat-item">
+        <img src="../images/premiumburger.webp" alt="Premium">
+        <span>Premium Burgers</span>
+      </a>
+
+       <a href="#meals" class="cat-item">
+        <img src="../images/mealdeals.webp" alt="Meals">
+        <span>Meals</span>
+      </a>
+
+      <a href="#arabic" class="cat-item">
+        <img src="../images/arabicdelicacies.webp" alt="Arabic">
+        <span>Arabic Delicacies</span>
+      </a>
+
+      <a href="#premium" class="cat-item">
+        <img src="../images/premiumburger.webp" alt="Premium">
+        <span>Premium Burgers</span>
+      </a>
+    </div>
+
+    <button class="cat-btn cat-next" onclick="scrollCat(1)">❯</button>
+  </div>
+</div>
+
+
+ 
+<!-- SEARCH BAR -->
+<div class="my-3 search-box">
+  <div class="d-flex gap-2">
+    <input type="text" id="searchInput" class="form-control rounded-pill px-4 py-2 shadow-sm" placeholder="Search for burgers, fries, wings..."onkeyup="searchFood()">
+    
+    <button class="btn btn-danger rounded-pill px-4 fw-bold" onclick="searchFood()">Search</button>
+  </div>
+  <p id="noResult" class="text-center text-muted mt-3" style="display:none;">No item found 😔</p>
+</div>
+
+<!-- POPULAR ITEMS -->
+<section id="popular" class="container py-4">
+  <h2 class="fw-black fs-2">🔥 POPULAR <span class="text-danger">ITEMS</span></h2>
+  <p class="fs-5">Most Ordered Right Now</p>
+  <div class="row g-3">
+    <div class="col-6 col-md-3">
+    <div class="bg-white rounded-4 shadow overflow-hidden h-100">
+    <img src="../images/stripzilla.webp" class="food-img">
+    <div class="p-3">
+    <h6 class="fw-bold">3 STRIPZILLA + 3 DRINKS DEAL</h6>
+      <p>Enjoy 3 crispy Stripzilla fillets with 3 ice-cold drinks. Crunchy, juicy and full of flavour — the perfect combo deal for 3 people!</p>
+    <div class="d-flex justify-content-between align-items-center mt-2">
+    <span class="fw-bold text-secondary">RS. 1190</span>
+    <button class="btn btn-danger fw-bold px-2 py-0 fs-5 rounded-3">+</button>
+    </div>
+    </div>
+    </div>
+    </div>
+
+    <div class="col-6 col-md-3">
+    <div class="bg-white rounded-4 shadow overflow-hidden h-100">
+    <img src="../images/spicyfriedchicken.webp" class="food-img">
+    <div class="p-3">
+    <h6 class="fw-bold">SPICY FRIED CHICKEN MADABEE</h6>
+       <p> - Crispy, golden and full of fire! Juicy chicken coated in our special spicy Madabee masala, served hot with a creamy dip for the perfect spicy crunch.</p>
+    <div class="d-flex justify-content-between align-items-center mt-2">
+    <span class="fw-bold text-secondary">FROM RS. 1150</span>
+    <button class="btn btn-danger fw-bold px-2 py-0 fs-5 rounded-3">+</button>
+    </div>
+    </div>
+    </div>
+    </div>
+
+    <div class="col-6 col-md-3">
+    <div class="bg-white rounded-4 shadow overflow-hidden h-100">
+    <img src="../images/spicygiganticburrito.webp" class="food-img">
+    <div class="p-3">
+    <h6 class="fw-bold">SPICY GIGANTIC BURRITO</h6>
+    <p>Big, bold and loaded with spice! Crispy chicken strips, fiery sauce, melted cheese and fresh veggies wrapped in a soft toasted tortilla — one bite is never enough.</p>
+    <div class="d-flex justify-content-between align-items-center mt-2">
+    <span class="fw-bold text-secondary">RS. 690</span>
+    <button class="btn btn-danger fw-bold px-2 py-0 fs-5 rounded-3">+</button>
+    </div>
+    </div>
+    </div>
+    </div>
+
+    <div class="col-6 col-md-3">
+    <div class="bg-white rounded-4 shadow overflow-hidden h-100">
+    <img src="../images/chickenstripzilla.webp" class="food-img">
+    <div class="p-3">
+    <h6 class="fw-bold">STRIPZILLA</h6>
+    <p>The monster of crunch! Long, crispy and juicy chicken strips coated in our signature Stripzilla sauce, served hot and golden — made for true chicken lovers.</p>
+    <div class="d-flex justify-content-between align-items-center mt-2">
+    <span class="fw-bold text-secondary">RS. 390</span>
+    <button class="btn btn-danger fw-bold px-2 py-0 fs-5 rounded-3">+</button>
+    </div>
+    </div>
+    </div>
+    </div>
+
+    <div class="col-6 col-md-3">
+    <div class="bg-white rounded-4 shadow overflow-hidden h-100">
+    <img src="../images/sirachaburger.webp" class="food-img">
+    <div class="p-3">
+    <h6 class="fw-bold">SIRACHA BURGER</h6>
+    <p>Hot, tangy and totally addictive! Crispy chicken fillet with fiery sriracha mayo, fresh lettuce and soft toasted bun — a spicy kick in every single bite.</p>
+    <div class="d-flex justify-content-between align-items-center mt-2">
+    <span class="fw-bold text-secondary">RS. 540</span>
+    <button class="btn btn-danger fw-bold px-2 py-0 fs-5 rounded-3">+</button>
+    </div>
+    </div>
+    </div>
+    </div>
+
+    <div class="col-6 col-md-3">
+    <div class="bg-white rounded-4 shadow overflow-hidden h-100">
+    <img src="../images/fambucket.jpg" class="food-img">
+    <div class="p-3">
+    <h6 class="fw-bold">9 PCS FAMILY BUCKET</h6>
+    <p> One bucket, full family happy! 9 golden, crispy and juicy fried chicken pieces, perfectly spiced and served hot — the best deal for family dinner and get-togethers.</p>
+    <div class="d-flex justify-content-between align-items-center mt-2">
+    <span class="fw-bold text-secondary">RS. 2290</span>
+    <button class="btn btn-danger fw-bold px-2 py-0 fs-5 rounded-3">+</button>
+    </div>
+    </div>
+    </div>
+    </div>
+
+    <div class="col-6 col-md-3">
+    <div class="bg-white rounded-4 shadow overflow-hidden h-100">
+    <img src="../images/spicyzengaburger.webp" class="food-img">
+    <div class="p-3">
+    <h6 class="fw-bold">SPICY ZENGA BURGER</h6>
+    <p> Crunchy outside, juicy inside! Spicy marinated chicken fillet with our special zenga sauce, crispy lettuce and soft bun — the perfect spicy crunch for burger lovers.</p>
+    <div class="d-flex justify-content-between align-items-center mt-2">
+    <span class="fw-bold text-secondary">RS. 690</span>
+    <button class="btn btn-danger fw-bold px-2 py-0 fs-5 rounded-3">+</button>
+    </div>
+    </div>
+    </div>
+    </div>
+
+    <div class="col-6 col-md-3">
+    <div class="bg-white rounded-4 shadow overflow-hidden h-100">
+    <img src="../images/chickentenders.webp" class="food-img">
+    <div class="p-3">
+    <h6 class="fw-bold">CRISPY CHICKEN TENDERS</h6>
+    <p> Light, crispy and super juicy! Golden chicken tenders coated in a crunchy crumb, served hot with your favourite dip — perfect for snacking anytime.</p>
+    <div class="d-flex justify-content-between align-items-center mt-2">
+    <span class="fw-bold text-secondary">RS. 590</span>
+    <button class="btn btn-danger fw-bold px-2 py-0 fs-5 rounded-3">+</button>
+    </div>
+    </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+<!-- Navbar ke neechay -->
+    <a href="../complain.form/index.html" class="complaint-btn">
+
+      <div>
+        <h3>Submit Your Complaint</h3>
+        <p>From Complaint to Care — Share With Us.</p>
+      </div>
+      <span class="complaint-icon">☰</span>
+    </a>
+   <!-- Green Range  -->
+    <div class="container text-center">
+      <img src="../images/green range.webp" class="img-fluid banner-img" alt="Kababjees">
+    </div>
+
+    <!--  BURGERS SECTION -->
+<div class="container my-4">
+  <div class="row g-3">
+
+    <!-- 1. BLACK C BURGER -->
+    <div class="col-12 col-sm-6 col-md-4">
+      <div class="bg-white rounded-4 shadow overflow-hidden h-100">
+      <img src="../images/blackcburger.webp" class="food-img" alt="Black C Burger">
+      <div class="p-3">
+      <h6 class="fw-bold">BLACK C BURGER</h6>
+      <p class="food-desc">A crispy chicken fillet loaded with bold, fiery flavours and signature C sauce, packed into a soft black bun.</p>
+      <div class="d-flex justify-content-between align-items-center mt-2">
+      <span class="fw-bold">RS. 650</span>
+      <button class="btn btn-danger fw-bold px-2 py-0 fs-5 rounded-3">+</button>
+      </div>
+      </div>
+      </div>
+    </div>
+
+    <!-- 2. G DOUBLE DOWN -->
+    <div class="col-12 col-sm-6 col-md-4">
+      <div class="bg-white rounded-4 shadow overflow-hidden h-100">
+      <img src="../images/gdoubledown.webp" class="food-img" alt="G Double Down">
+      <div class="p-3">
+      <h6 class="fw-bold">G DOUBLE DOWN</h6>
+      <p class="food-desc">Double the crispy chicken, double the flavour and double the cheese. An ultimate indulgence loaded.</p>
+      <div class="d-flex justify-content-between align-items-center mt-2">
+      <span class="fw-bold">RS. 900</span>
+      <button class="btn btn-danger fw-bold px-2 py-0 fs-5 rounded-3">+</button>
+      </div>
+      </div>
+      </div>
+    </div>
+
+    <!-- 3. GREEN BLAZE FRIES -->
+    <div class="col-12 col-sm-6 col-md-4">
+      <div class="bg-white rounded-4 shadow overflow-hidden h-100">
+      <img src="../images/greenblazefries.webp" class="food-img" alt="Green Blaze Fries">
+      <div class="p-3">
+      <h6 class="fw-bold">GREEN BLAZE FRIES</h6>
+      <p class="food-desc">Golden crispy fries loaded with crunchy chicken, jalapeños and a generous drizzle of signature sauce.</p>
+      <div class="d-flex justify-content-between align-items-center mt-2">
+      <span class="fw-bold">RS. 720</span>
+      <button class="btn btn-danger fw-bold px-2 py-0 fs-5 rounded-3">+</button>
+      </div>
+      </div>
+      </div>
+    </div>
+
+    <!-- 4. GREEN BLAZE WINGS -->
+    <div class="col-12 col-sm-6 col-md-4">
+      <div class="bg-white rounded-4 shadow overflow-hidden h-100">
+      <img src="../images/greenblazewings.webp" class="food-img" alt="Green Blaze Wings">
+      <div class="p-3">
+      <h6 class="fw-bold">GREEN BLAZE WINGS</h6>
+      <p class="food-desc">Hot and crispy chicken wings drizzled with extra fiery green blaze sauce, served fresh and loaded.</p>
+      <div class="d-flex justify-content-between align-items-center mt-2">
+      <span class="fw-bold">RS. 640</span>
+      <button class="btn btn-danger fw-bold px-2 py-0 fs-5 rounded-3">+</button>
+      </div>
+      </div>
+      </div>
+    </div>
+
+    <!-- 5. GREEN ZING STRIPS COMBO -->
+    <div class="col-12 col-sm-6 col-md-4">
+      <div class="bg-white rounded-4 shadow overflow-hidden h-100">
+      <img src="../images/zingstripscombo.webp" class="food-img" alt="Green Zing Strips Combo">
+      <div class="p-3">
+      <h6 class="fw-bold">GREEN ZING STRIPS COMBO</h6>
+      <p class="food-desc">Crispy chicken strips topped with zing seasoning and jalapeños, served with golden fries, toast and dip.</p>
+      <div class="d-flex justify-content-between align-items-center mt-2">
+      <span class="fw-bold">RS. 1090</span>
+      <button class="btn btn-danger fw-bold px-2 py-0 fs-5 rounded-3">+</button>
+      </div>
+      </div>
+      </div>
+    </div>
+
+    <!-- 6. GREEN BLAZE PASTA -->
+    <div class="col-12 col-sm-6 col-md-4">
+      <div class="bg-white rounded-4 shadow overflow-hidden h-100">
+      <img src="../images/blazepasta.webp" class="food-img" alt="Green Blaze Pasta">
+      <div class="p-3">
+      <h6 class="fw-bold">GREEN BLAZE PASTA</h6>
+      <p class="food-desc">A deliciously indulgent pasta infused with bold, fiery flavours, delivering an irresistible kick.</p>
+      <div class="d-flex justify-content-between align-items-center mt-2">
+      <span class="fw-bold">RS. 790</span>
+      <button class="btn btn-danger fw-bold px-2 py-0 fs-5 rounded-3">+</button>
+      </div>
+      </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+  </div>
+</section>
+
+<!-- ARABIC BANNER -->
+<div class="container">
+  <div class="arabic-banner text-center">
+    <h1>ARABIC <span>DELICACIES</span></h1>
+    <p>Rich Arabic Flavors, Authentic Taste</p>
+  </div>
+
+  <div class="row g-3">
+
+    <!-- 1. C TONIC -->
+    <div class="col-12 col-sm-6 col-md-4">
+      <div class="bg-white rounded-4 shadow overflow-hidden h-100">
+      <img src="../images/gtonic.webp" class="food-img">
+      <div class="p-3">
+      <h6 class="fw-bold">C TONIC</h6>
+      <p class="food-desc">A refreshingly bold beverage crafted to cool down the heat and complement the ultimate Arabic feast.</p>
+      <div class="d-flex justify-content-between align-items-center">
+      <span class="fw-bold">RS. 350</span>
+      <button class="btn btn-danger fw-bold px-2 py-0 fs-5 rounded-3">+</button>
+      </div>
+      </div>
+      </div>
+    </div>
+
+    <!-- 2. FRIED FISH MANDI -->
+    <div class="col-12 col-sm-6 col-md-4">
+     <div class="bg-white rounded-4 shadow overflow-hidden h-100">
+     <img src="../images/friedfishmandi.webp" class="food-img">
+     <div class="p-3">
+     <h6 class="fw-bold">FRIED FISH MANDI</h6>
+     <p class="food-desc">Golden crispy fried fish served over fragrant mandi rice with rich Arabic flavours.</p>
+     <div class="d-flex justify-content-between align-items-center">
+     <span class="fw-bold">RS. 1500</span>
+     <button class="btn btn-danger fw-bold px-2 py-0 fs-5 rounded-3">+</button>
+     </div>
+     </div>
+     </div>
+    </div>
+
+    <!-- 3. FRIED FISH MADABEE -->
+    <div class="col-12 col-sm-6 col-md-4">
+      <div class="bg-white rounded-4 shadow overflow-hidden h-100">
+      <img src="../images/friedfishmabadee.webp" class="food-img">
+      <div class="p-3">
+      <h6 class="fw-bold">FRIED FISH MADABEE</h6>
+      <p class="food-desc">Crispy fish madabee packed with flavourful Arabic spices, served hot and fresh.</p>
+      <div class="d-flex justify-content-between align-items-center">
+      <span class="fw-bold">RS. 1150</span>
+      <button class="btn btn-danger fw-bold px-2 py-0 fs-5 rounded-3">+</button>
+      </div>
+      </div>
+      </div>
+    </div>
+
+    <!-- 4. CLASSIC FRIED PLAIN CHICKEN MANDI -->
+    <div class="col-12 col-sm-6 col-md-4">
+      <div class="bg-white rounded-4 shadow overflow-hidden h-100">
+      <img src="../images/chickenmandi.webp" class="food-img">
+      <div class="p-3">
+      <h6 class="fw-bold">CLASSIC FRIED PLAIN CHICKEN MANDI</h6>
+      <p class="food-desc">Classic crispy chicken mandi with soft fragrant rice, a timeless Arabic favourite.</p>
+      <div class="d-flex justify-content-between align-items-center">
+      <span class="fw-bold">RS. 1150</span>
+      <button class="btn btn-danger fw-bold px-2 py-0 fs-5 rounded-3">+</button>
+      </div>
+      </div>
+      </div>
+    </div>
+
+    <!-- 5. SPICY FRIED CHICKEN MADABEE -->
+    <div class="col-12 col-sm-6 col-md-4">
+      <div class="bg-white rounded-4 shadow overflow-hidden h-100">
+      <img src="../images/chickenmadabee.webp" class="food-img">
+      <div class="p-3">
+      <h6 class="fw-bold">SPICY FRIED CHICKEN MADABEE</h6>
+      <p class="food-desc">Spicy crispy chicken madabee with bold Arabic spices and smoky flavour.</p>
+      <div class="d-flex justify-content-between align-items-center">
+      <span class="fw-bold">RS. 1150</span>
+      <button class="btn btn-danger fw-bold px-2 py-0 fs-5 rounded-3">+</button>
+      </div>
+      </div>
+      </div>
+    </div>
+
+    <!-- 6. SMOKY FRIED CHICKEN MANDI -->
+    <div class="col-12 col-sm-6 col-md-4">
+      <div class="bg-white rounded-4 shadow overflow-hidden h-100">
+      <img src="../images/smokychickenmandi.webp" class="food-img">
+      <div class="p-3">
+      <h6 class="fw-bold">SMOKY FRIED CHICKEN MANDI</h6>
+      <p class="food-desc">Smoky crispy chicken mandi served over seasoned rice, rich and juicy.</p>
+      <div class="d-flex justify-content-between align-items-center">
+      <span class="fw-bold">RS. 1250</span>
+      <button class="btn btn-danger fw-bold px-2 py-0 fs-5 rounded-3">+</button>
+      </div>
+      </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- sando -->
+ <!-- SANDO BANNER -->
+<div class="container">
+  <div class="sando-banner">
+    <div>
+    <h1>SANDO</h1>
+    <p>Crispy outside, loaded inside!</p>
+    </div>
+  </div>
+    
+    <div class="row g-3">
+
+    <!-- 1. HERB & MINT CHICKEN SANDO -->
+    <div class="col-12 col-sm-6 col-md-4">
+      <div class="bg-white rounded-4 shadow overflow-hidden h-100">
+      <img src="../images/sandoburger.webp" class="food-img">
+      <div class="p-3">
+      <h6 class="fw-bold">HERB & MINT CHICKEN SANDO</h6>
+      <p class="food-desc">A crispy chicken fillet infused with refreshing herbs and mint, layered with creamy sauce and fresh lettuce.</p>
+      <div class="d-flex justify-content-between align-items-center">
+      <span class="fw-bold">RS. 690</span>
+      <button class="btn btn-danger fw-bold px-2 py-0 fs-5 rounded-3">+</button>
+      </div>
+      </div>
+      </div>
+    </div>
+
+    <!-- 2. NASHVILLE SANDO -->
+    <div class="col-12 col-sm-6 col-md-4">
+       <div class="bg-white rounded-4 shadow overflow-hidden h-100">
+      <img src="../images/nashvillesando.webp" class="food-img">
+      <div class="p-3">
+      <h6 class="fw-bold">NASHVILLE SANDO</h6>
+      <p class="food-desc">Crispy, juicy chicken fillet coated in bold Nashville-style spices, tucked into a soft toasted bun.</p>
+      <div class="d-flex justify-content-between align-items-center">
+      <span class="fw-bold">RS. 690</span>
+      <button class="btn btn-danger fw-bold px-2 py-0 fs-5 rounded-3">+</button>
+      </div>
+      </div>
+      </div>
+    </div>
+
+    <!-- 3. 2 NASHVILLE SANDO -->
+    <div class="col-12 col-sm-6 col-md-4">
+      <div class="bg-white rounded-4 shadow overflow-hidden h-100">
+      <img src="../images/2nashvillesando.webp" class="food-img">
+      <div class="p-3">
+      <h6 class="fw-bold">2 NASHVILLE SANDO</h6>
+      <p class="food-desc">Get 2 Nashville Sando in just 1200pkr — double crunch, double spice, perfect for sharing.</p>
+      <div class="d-flex justify-content-between align-items-center">
+      <span class="fw-bold">RS. 1200</span>
+      <button class="btn btn-danger fw-bold px-2 py-0 fs-5 rounded-3">+</button>
+      </div>
+      </div>
+      </div>
+    </div>
+
+    <!-- 4. 2 HERB & MINT SANDO -->
+    <div class="col-12 col-sm-6 col-md-4">
+      <div class="bg-white rounded-4 shadow overflow-hidden h-100">
+      <img src="../images/mintsando.webp" class="food-img">
+      <div class="p-3">
+      <h6 class="fw-bold">2 HERB & MINT SANDO</h6>
+      <p class="food-desc">Get 2 Herb & Mint Sando in just 1200pkr — fresh, creamy and loaded with flavour.</p>
+      <div class="d-flex justify-content-between align-items-center">
+      <span class="fw-bold">RS. 1200</span>
+      <button class="btn btn-danger fw-bold px-2 py-0 fs-5 rounded-3">+</button>
+      </div>
+      </div>
+      </div>
+    </div>
+
+    <!-- 5. 1 NASHVILLE & 1 HERB & MINT SANDO -->
+    <div class="col-12 col-sm-6 col-md-4">
+      <div class="bg-white rounded-4 shadow overflow-hidden h-100">
+      <img src="../images/1nashvitte&mintsando.webp" class="food-img">
+      <div class="p-3">
+      <h6 class="fw-bold">1 NASHVILLE & 1 HERB & MINT SANDO</h6>
+      <p class="food-desc">Get 1 Nashville & 1 Herb & Mint Sando in just 1200pkr — best of both worlds in one deal.</p>
+      <div class="d-flex justify-content-between align-items-center">
+      <span class="fw-bold">RS. 1200</span>
+      <button class="btn btn-danger fw-bold px-2 py-0 fs-5 rounded-3">+</button>
+      </div>
+      </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- exclusive deals  -->
+ <div class="container">
+  <div class="deals-banner-image">
+    <img src="../images/exclusivedeals1.webp">
+  </div>
+
+  <div class="row g-3">
+
+    <!-- 1. CRUNCH & MUNCH -->
+    <div class="col-12 col-sm-6 col-md-4">
+      <div class="bg-white rounded-4 shadow overflow-hidden h-100">
+      <img src="../images/crunch&munch.webp" class="food-img">
+      <div class="p-3">
+      <h6 class="fw-bold">CRUNCH & MUNCH</h6>
+      <p class="food-desc">8 Chicken Strips, fries, 2 dips, and 2 330ml drink</p>
+      <div class="d-flex justify-content-between align-items-center">
+      <span class="fw-bold">RS. 1040</span>
+      <button class="btn btn-danger fw-bold px-2 py-0 fs-5 rounded-3">+</button>
+      </div>
+      </div>
+      </div>
+    </div>
+
+    <!-- 2. 3 STRIPZILLA + 3 DRINKS DEAL -->
+    <div class="col-12 col-sm-6 col-md-4">
+      <div class="bg-white rounded-4 shadow overflow-hidden h-100">
+      <img src="../images/stripzilla.webp" class="food-img">
+      <div class="p-3">
+      <h6 class="fw-bold">3 STRIPZILLA + 3 DRINKS DEAL</h6>
+      <p class="food-desc">GET 3 STRIPZILLA + 3 Drinks IN JUST 1190PKR</p>
+      <div class="d-flex justify-content-between align-items-center">
+      <span class="fw-bold">RS. 1190</span>
+      <button class="btn btn-danger fw-bold px-2 py-0 fs-5 rounded-3">+</button>
+      </div>
+      </div>
+      </div>
+    </div>
+</div>
+</div>
+
+<!-- berverges  -->
+ <div class="contaier">
+  <div class="bevergrs-banner">
+    <img src="../images/beverges.webp" alt="Beverages-Cool Sips">
+
+  </div>
+  <div class="row g-3>"
+ 
+  <!-- 1. COLD DRINK CAN -->
+    <div class="col-12 col-sm-6 col-md-4">
+      <div class="bg-white rounded-4 shadow overflow-hidden h-100">
+      <img src="../images/colddrinkcan.webp" class="food-img">
+      <div class="p-3">
+      <h6 class="fw-bold">COLD DRINK CAN</h6>
+      <p class="food-desc">Cold Drink Can 250ml — chilled and refreshing, perfect with any meal.</p>
+      <div class="d-flex justify-content-between align-items-center">
+      <span class="fw-bold">RS. 150</span>
+      <button class="btn btn-danger fw-bold px-2 py-0 fs-5 rounded-3">+</button>
+      </div>
+      </div>
+      </div>
+    </div>
+
+    <!-- 2. PREMIUM DRINKING WATER 500 ML -->
+    <div class="col-12 col-sm-6 col-md-4">
+      <div class="bg-white rounded-4 shadow overflow-hidden h-100">
+      <img src="../images/premiumdrinkingwaler.webp" class="food-img">
+      <div class="p-3">
+      <h6 class="fw-bold">PREMIUM DRINKING WATER 500 ML</h6>
+      <p class="food-desc">Premium Drinking Water 500ml — pure, fresh and perfectly chilled.</p>
+      <div class="d-flex justify-content-between align-items-center">
+      <span class="fw-bold">RS. 120</span>
+      <button class="btn btn-danger fw-bold px-2 py-0 fs-5 rounded-3">+</button>
+      </div>
+      </div>
+      </div>
+    </div>
+
+    <!-- 3. REGULAR DRINK -->
+    <div class="col-12 col-sm-6 col-md-4">
+      <div class="bg-white rounded-4 shadow overflow-hidden h-100">
+      <img src="../images/regulardrimk.webp" class="food-img">
+      <div class="p-3">
+      <h6 class="fw-bold">REGULAR DRINK</h6>
+      <p class="food-desc">Regular Drink — classic chilled cold drink, best with crispy fried chicken.</p>
+      <div class="d-flex justify-content-between align-items-center">
+      <span class="fw-bold">RS. 150</span>
+      <button class="btn btn-danger fw-bold px-2 py-0 fs-5 rounded-3">+</button>
+      </div>
+      </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+!-- ===== BUCKETS BANNER ===== -->
+<div class="buckets-banner">
+  <img src="../images/BUCKET.webp" class="bucket-main-img" alt="Bucket">
+  
+  <div class="bucket-text">
+    <h2>BUCKETS</h2>
+    <p>Big Bucket, Big Crunch.</p>
+  </div>
+</div>
+
+<!-- ===== BUCKETS 4 ITEMS - 3 ON TOP, 1 BELOW ===== -->
+<div class="container">
+  <div class="row g-3 justify-content-center">
+    
+    <!-- 1 -->
+    <div class="col-6 col-md-4">
+      <div class="bg-white rounded-4 shadow overflow-hidden h-100">
+      <img src="../images/2pcscrispymeal.webp" class="food-img" alt="">
+      <h6 class="p-2">MEGA CRISPY MEAL</h6>
+      <p class="px-2 small">Crispy chicken pieces with soft bun, fries and drink.</p>
+      <div class="d-flex justify-content-between align-items-center p-2">
+      <span>Rs. 1590</span>
+      <button class="btn btn-danger fw-bold px-3 py-0 rounded-2">+</button>
+      </div>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="col-6 col-md-4">
+      <div class="bg-white rounded-4 shadow overflow-hidden h-100">
+      <img src="../images/15pcsmegabucket.webp" class="food-img" alt="">
+      <h6 class="p-2">15 PCS MEGA BUCKET</h6>
+      <p class="px-2 small">15 golden crispy chicken pieces, perfect for family sharing.</p>
+      <div class="d-flex justify-content-between align-items-center p-2">
+      <span>Rs. 2990</span>
+      <button class="btn btn-danger fw-bold px-3 py-0 rounded-2">+</button>
+      </div>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="col-6 col-md-4">
+      <div class="bg-white rounded-4 shadow overflow-hidden h-100">
+        <img src="../images/4pcschicken.webp" class="food-img" alt="">
+        <h6 class="p-2">4 PCS CHICKEN BOX</h6>
+        <p class="px-2 small">4 golden crispy chicken pieces packed in a box with fries and drink.</p>
+        <div class="d-flex justify-content-between align-items-center p-2">
+        <span>Rs. 1090</span>
+        <button class="btn btn-danger fw-bold px-3 py-0 rounded-2">+</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ============ ICE CREAM SHAKES SECTION ============ -->
+<section id="ice-cream-shakes" class="container my-4">
+
+  <!-- 1. PEHLI IMAGE - BANNER -->
+  <div class="section-banner text-center">
+    <div class="banner-text">
+     <img src="../images/icecreamshakes.webp" alt="ice-cream-shakes">
+  </div>
+
+  <!-- 2. 6 CARDS - 3 UPAR, 3 NICHE -->
+  <div class="row g-3 mt-1">
+
+    <!-- CARD 1 -->
+    <div class="col-12 col-md-6 col-lg-4">
+      <div class="food-card">
+      <div class="food-img-box">
+      <img src="../images/chocolateicecream.webp" alt="Chocolate Shake">
+      </div>
+      <div class="food-body">
+      <h5>CHOCOLATE ICE CREAM SHAKE</h5>
+      <p>Indulge in a heavenly blend of velvety chocolate, rich cocoa, and creamy milk...</p>
+      <div class="d-flex justify-content-between align-items-center">
+      <span class="price">RS 530</span>
+      <button class="add-btn">+</button>
+      </div>
+      </div>
+      </div>
+    </div>
+
+    <!-- CARD 2 -->
+    <div class="col-12 col-md-6 col-lg-4">
+      <div class="food-card">
+      <div class="food-img-box">
+      <img src="../images/vanillaicecream.webp" alt="Vanilla Shake">
+      </div>
+      <div class="food-body">
+      <h5>VANILLA ICE CREAM SHAKE</h5>
+      <p>A classic reimagined - our Vanilla Ice Cream Shake is a dreamy blend of...</p>
+      <div class="d-flex justify-content-between align-items-center">
+      <span class="price">RS 530</span>
+      <button class="add-btn">+</button>
+      </div>
+      </div>
+      </div>
+    </div>
+
+    <!-- CARD 3 -->
+    <div class="col-12 col-md-6 col-lg-4">
+      <div class="food-card">
+      <div class="food-img-box">
+      <img src="../images/strawberryicecream.webp" alt="Strawberry Shake">
+      </div>
+      <div class="food-body">
+      <h5>STRAWBERRY ICE CREAM SHAKE</h5>
+      <p>Bursting with berry-licious flavor, our Strawberry Ice Cream Shake is creamy...</p>
+      <div class="d-flex justify-content-between align-items-center">
+      <span class="price">RS 530</span>
+      <button class="add-btn">+</button>
+      </div>
+      </div>
+      </div>
+    </div>
+
+    <!-- CARD 4 -->
+    <div class="col-12 col-md-6 col-lg-4">
+      <div class="food-card">
+      <div class="food-img-box">
+      <img src="../images/mangoicecream.webp" alt="Mango Shake">
+      </div>
+      <div class="food-body">
+      <h5>MANGO ICE CREAM SHAKE</h5>
+      <p>Escape into tropical bliss with our Mango Ice Cream Shake - a luscious blend...</p>
+      <div class="d-flex justify-content-between align-items-center">
+      <span class="price">RS 530</span>
+      <button class="add-btn">+</button>
+      </div>
+      </div>
+      </div>
+    </div>
+
+    <!-- CARD 5 -->
+    <div class="col-12 col-md-6 col-lg-4">
+      <div class="food-card">
+      <div class="food-img-box">
+      <img src="../images/pistachioicecream.webp" alt="Pistachio Shake">
+      </div>
+      <div class="food-body">
+      <h5>PISTACHIO ICE CREAM SHAKE</h5>
+      <p>A creamy fusion of roasted pistachios and silky ice cream - our Pistachio...</p>
+      <div class="d-flex justify-content-between align-items-center">
+      <span class="price">RS 530</span>
+      <button class="add-btn">+</button>
+      </div>
+      </div>
+      </div>
+    </div>
+
+    <!-- CARD 6 -->
+    <div class="col-12 col-md-6 col-lg-4">
+      <div class="food-card">
+      <div class="food-img-box">
+      <img src="../images/cookie&creamshake.webp" alt="Cookies Shake">
+      </div>
+      <div class="food-body">
+      <h5>COOKIES AND CREAM SHAKE</h5>
+      <p>A cookie-lover's dream come true - our Cookies and Cream Shake is a...</p>
+      <div class="d-flex justify-content-between align-items-center">
+      <span class="price">RS 530</span>
+      <button class="add-btn">+</button>
+      </div>
+      </div>
+      </div>
+    </div>
+
+  </div>
+
+  
+
+</section>
+
+<!-- DEALS -->
+<section id="deals" class="container py-4">
+  <h2 class="fw-black fs-2">🎁 <span class="text-danger">DEALS</span></h2>
+  <div class="row g-3 mt-1">
+    <div class="col-md-4"><div class="bg-danger text-white p-4 rounded-4 text-center"><h4 class="fw-bold">DUO BOX (FOR 2)</h4><p>2 Zingers + 2 Pcs Chicken + Fries + 2 Drinks</p><p class="text-warning fw-bold fs-4">RS. 1390</p><button class="btn btn-warning w-100 fw-bold">Order Deal</button></div></div>
+    <div class="col-md-4"><div class="bg-danger text-white p-4 rounded-4 text-center"><h4 class="fw-bold">FAMILY FEAST (FOR 5-6)</h4><p>4 Zingers + 6 Pcs Chicken + 2 Large Fries + 1.5L Drink</p><p class="text-warning fw-bold fs-4">RS. 2990</p><button class="btn btn-warning w-100 fw-bold">Order Deal</button></div></div>
+    <div class="col-md-4"><div class="bg-danger text-white p-4 rounded-4 text-center"><h4 class="fw-bold">MIDNIGHT CRAVER</h4><p>1 StripZilla + 1 Pc Chicken + Fries + Drink</p><p class="text-warning fw-bold fs-4">RS. 999</p><button class="btn btn-warning w-100 fw-bold">Order Deal</button></div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="container py-5 text-center">
+  <h2 class="fw-bold">Contact Us</h2>
+  <p>📞 021-111-666-111 | 📍 Karachi | Lahore | Islamabad</p>
+  <form class="row g-3 justify-content-center mt-3">
+    <div class="col-md-4"><input type="text" class="form-control" placeholder="Your Name"></div>
+    <div class="col-md-4"><input type="email" class="form-control" placeholder="Your Email"></div>
+    <div class="col-md-8"><textarea class="form-control" rows="3" placeholder="Your Message"></textarea></div>
+    <div class="col-12"><button class="btn btn-danger px-5">Send Message</button></div>
+  </form>
+</section>
+
+<!-- FLOATING BUTTONS - BINA JAVASCRIPT KE -->
+<a href="#searchInput" class="btn float-btn float-search" title="Search">
+  🔍
+</a>
+
+<a href="#top" class="btn float-btn float-top" title="Back to Top">
+  ⬆️
+</a>
+
+<footer class="bg-dark text-white text-center p-4 mt-4">
+  <p class="m-0">© 2026 Kababjees Fried Chicken | Student Project | HTML + CSS + Bootstrap</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</script>
+
+</body>
+</html>

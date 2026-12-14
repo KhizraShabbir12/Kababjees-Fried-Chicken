@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Submit Your Complaint - Kababjees</title>
+<!-- BOOTSTRAP LINK -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+      
+    .complaint-page{
+      max-width: 600px;
+    }
+    .complaint-page h1 span{
+      color: #e53935;
+    }
+    .complaint-form input:focus,
+    .complaint-form select:focus,
+    .complaint-form textarea:focus{
+      border-color: #e53935;
+      box-shadow: none;
+    }
+  </style>
+
+</head>
+
+<!-- BACKGROUND = bg-light -->
+<body class="bg-light">
+
+<!-- NAVBAR = bg-dark + py-3 (padding) -->
+<nav class="bg-dark py-3">
+  <div class="container d-flex justify-content-between align-items-center">
+    <a href="../kababjees/index.html" class="text-white text-decoration-none fs-4 fw-bold">🍗 KABABJEES</a>
+    <a href="../kababjees/index.html" class="btn btn-danger fw-bold px-3">← Back</a>
+  </div>
+
+</nav>
+
+<!-- CENTER CONTAINER = d-flex + justify-content-center + p-3 (padding) -->
+<div class="container d-flex justify-content-center p-3">
+
+  <!-- WHITE BOX = bg-white + p-4 (padding) + m-3 (margin) + rounded-4 + shadow-lg + w-100 + text-center -->
+  <div class="complaint-page bg-white p-4 m-3 w-100 text-center rounded-4 shadow-lg">
+
+    <h1 class="fw-bold">Submit Your <span>Complaint</span></h1>
+    <p class="text-secondary my-2 mb-4">From Complaint to Care — Share With Us.</p>
+
+    <!-- FORM = d-flex + flex-column + text-start -->
+    <form class="complaint-form d-flex flex-column text-start">
+
+      <!-- 1. NAME : mt-3 = margin-top, form-control, p-3 = padding -->
+      <label class="form-label fw-bold mt-3">1. Your Full Name *</label>
+      <input type="text" class="form-control p-3" placeholder="Enter Your Name" required>
+
+      <!-- 2. PHONE -->
+      <label class="form-label fw-bold mt-3">2. Phone Number *</label>
+      <input type="tel" class="form-control p-3" placeholder="03xx-xxxxxxx" required>
+
+      <!-- 3. CITY -->
+      <label class="form-label fw-bold mt-3">3. Your City *</label>
+      <select class="form-select p-3" required>
+        <option value="">Select Your City</option>
+        <option>Karachi</option>
+        <option>Lahore</option>
+        <option>Islamabad</option>
+        <option>Hyderabad</option>
+        <option>Other</option>
+      </select>
+
+      <!-- 4. AREA -->
+      <label class="form-label fw-bold mt-3">4. Your Area / Location *</label>
+      <input type="text" class="form-control p-3" placeholder="Example: Gulshan-e-Iqbal, Karachi" required>
+
+      <!-- 5. COMPLAINT ABOUT -->
+      <label class="form-label fw-bold mt-3">5. Complaint About *</label>
+      <select class="form-select p-3" required>
+        <option value="">Select Complaint Type</option>
+        <option>🍗 Food Quality - Food was not good</option>
+        <option>🍔 Food Taste - Taste was not good</option>
+        <option>❄️ Cold Food - Food was cold</option>
+        <option>😡 Service - Service was not good</option>
+        <option>🛵 Late Delivery - Delivery was late</option>
+        <option>💰 Wrong Bill - Wrong billing / Overcharging</option>
+        <option>🧹 Hygiene - Cleanliness was poor</option>
+        <option>📦 Missing Order - Wrong / Missing items</option>
+        <option>Other</option>
+      </select>
+
+      <!-- 6. ORDER NUMBER -->
+      <label class="form-label fw-bold mt-3">6. Order Number</label>
+      <input type="text" class="form-control p-3" placeholder="Example: KG-12345">
+
+      <!-- 7. DESCRIBE -->
+      <label class="form-label fw-bold mt-3">7. Describe Your Complaint *</label>
+      <textarea rows="5" class="form-control p-3" placeholder="Please describe your complaint in detail..." required></textarea>
+
+      <!-- 8. RATING -->
+      <label class="form-label fw-bold mt-3">8. Rate Your Experience</label>
+      <select class="form-select p-3">
+        <option value="">Select Rating</option>
+        <option>⭐⭐⭐⭐⭐ Excellent - 5 Stars</option>
+        <option>⭐⭐⭐⭐ Good - 4 Stars</option>
+        <option>⭐⭐⭐ Okay - 3 Stars</option>
+        <option>⭐⭐ Bad - 2 Stars</option>
+        <option>⭐ Very Bad - 1 Star</option>
+      </select>
+
+      <!-- BUTTON = btn + btn-danger + w-100 + p-3 + mt-4 -->
+      <button type="submit" class="btn btn-danger w-100 p-3 mt-4 fs-5 fw-bold rounded-3">Submit Complaint →</button>
+      <p class="text-secondary text-center small mt-2 mb-0">📞 Urgent? Call us: 021-111-666-111</p>
+
+    </form>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,527 @@
+/* =====================================================
+   1. GENERAL / BODY
+===================================================== */
+body{
+  background: #f7f7f7;
+  font-family: Arial, sans-serif;
+}
+
+/* =====================================================
+   2. TOP BAR / NAVBAR
+===================================================== */
+.top-bar{
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+.divider{
+  width: 1px;
+  height: 40px;
+  background: #ddd;
+}
+
+/* =====================================================
+   3. COMPLAINT BUTTON
+===================================================== */
+.btn-complaint{
+  background: #e4002b;
+  color: #fff;
+}
+.btn-complaint:hover{
+  background: #b80022;
+  color: #fff;
+}
+
+.complaint-btn{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  padding: 10px 15px;
+  text-decoration: none;
+  color: #000;
+}
+.complaint-btn h3{
+  font-size: 20px;
+  font-weight: 800;
+  margin: 0;
+}
+.complaint-btn p{
+  font-size: 14px;
+  color: #777;
+  margin: 0;
+}
+.complaint-icon{
+  background: #eee;
+  padding: 12px;
+  border-radius: 50%;
+}
+.complaint-icon img{
+  width: 30px;
+  height: 30px;
+}
+
+/* =====================================================
+   4. HEADER IMAGES
+===================================================== */
+/* Chicken Image - Round */
+.chicken-img{
+  width: 180px;
+  height: 100px;
+  border-radius: 0;
+  object-fit: contain;
+}
+
+/* Kababjees Fried Chicken Big Image */
+.kababjees-image{
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 15px;
+  display: block;
+  margin: 0 auto ;
+}
+
+
+/* ===== CATEGORY SLIDER ===== */
+.cat-slider-wrap{
+  overflow: hidden;
+}
+.cat-slider{
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding: 10px 5px;
+  scrollbar-width: none;
+}
+.cat-slider::-webkit-scrollbar{
+  display: none;
+}
+.cat-item{
+  min-width: 110px;
+  text-align: center;
+  text-decoration: none;
+  transition: 0.3s;
+  /* YE LIGHT WALA EFFECT HAI */
+  opacity: 0.55;
+  filter: grayscale(40%);
+}
+.cat-item img{
+  width: 95px;
+  height: 95px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #eee;
+  transition: 0.3s;
+}
+.cat-item span{
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: #333;
+  margin-top: 8px;
+  line-height: 1.2;
+}
+/* JAB MOUSE JAYE YA ACTIVE HO TO DARK HO JAYE */
+.cat-item:hover, .cat-item.active{
+  opacity: 1;
+  filter: grayscale(0%);
+  transform: translateY(-5px);
+}
+.cat-item:hover img, .cat-item.active img{
+  border-color: #e11d2e;
+  box-shadow: 0 5px 15px rgba(225,29,46,0.3);
+}
+.cat-btn{
+  position: absolute;
+  top: 40%;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  border: none;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  z-index: 2;
+}
+.cat-prev{ left: 0; }
+.cat-next{ right: 0; }
+
+/* ===== STICKY CATEGORY BAR ===== */
+.sticky-cat-bar{
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #fff;
+  padding: 10px 0;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.10);
+  /* SHURU MEIN CHUPA HUA */
+  display: flex;
+}
+
+/* =====================================================
+   5. SEARCH BAR
+===================================================== */
+.search-box{
+  margin: 0 auto 20px auto;
+  width: 850PX;
+  max-width: 60%;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+
+}
+
+.search-Input{
+  border-radius: 25px 0 0 25px 0;
+  border: 1px solid #ddd;
+  padding: 14px 20px;
+  font-size: 15px;
+}
+.search-input:focus{
+  outline: none;
+  box-shadow: none;
+}
+
+.search-btn{
+  background: #e4002b;
+  color: #fff;
+  border-radius: 0 25px 25px 0 ;
+  padding: 14px 22px;
+}
+.search-btn:hover{
+  background: #b80022;
+  color: #fff;
+}
+
+.search-input-btn{
+  border-radius: 25px;
+  overflow: hidden;
+  border: 1px solid #ddd;
+}
+
+/* =====================================================
+   6. POPULAR / FOOD CARDS - COMMON
+===================================================== */
+.food-card{
+  transition: transform 0.2s;
+}
+.food-card:hover{
+  transform: scale(1.02);
+}
+
+.food-img{
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+.food-desc{
+  font-size: 14px;
+  color: #666;
+  min-height: 42px;
+}
+
+.food-title{
+  font-weight: 900;
+}
+
+/* =====================================================
+   7. CATEGORY BUTTONS
+===================================================== */
+.cat-bar{
+  scrollbar-width: none;
+}
+.cat-bar::-webkit-scrollbar{
+  display: none;
+}
+.cat-btn{
+  white-space: nowrap;
+  border: 1px solid #ddd;
+  background: #fff;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.cat-btn.active{
+  background: #dc3545;
+  color: #fff;
+  border-color: #dc3545;
+}
+
+/* =====================================================
+   8. ARABIC DELICACIES
+/* ===================================================== */
+.arabic-banner{
+  padding: 35px 0 15px;
+  text-align: center;
+}
+.arabic-banner h1{
+  font-weight: 900;
+  font-size: 64px;
+  line-height: 0.85;
+  letter-spacing: -1px;
+  color: #c01a2e;
+  margin: 0;
+}
+.arabic-banner h1 span{
+  color: #5c1a1a;
+  display: block;
+}
+.arabic-banner p{
+  font-weight: 600;
+  margin-top: 8px; 
+} 
+
+/* =====================================================
+   9. SANDO
+===================================================== */
+.sando-banner{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  padding: 30px 0 15px;
+  text-align: center;
+}
+.sando-banner img{
+  width: 160px;
+  height: auto;
+}
+.sando-banner h1{
+  font-weight: 900;
+  font-size: 64px;
+  line-height: 0.85;
+  color: #e11d2e;
+  margin: 0;
+}
+.sando-banner p{
+  font-weight: 600;
+  margin: 5px 0 0;
+}
+
+/* =====================================================
+   10. EXCLUSIVE DEALS
+===================================================== */
+.deals-banner-image img{
+  width: 90%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  margin: 20px auto 10px auto;
+}
+/* =====================================================
+   11. BEVERAGES
+===================================================== */
+.beverages-banner{
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 20px;
+  margin: 20px 0 10px;
+}
+.beverages-banner img{
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+/* Buckets  */
+/* ===== BUCKETS BANNER - FIXED ===== */
+.buckets-banner{
+  background: #fff;
+  text-align: center;
+  padding: 20px 0;
+  /* display:flex REMOVED - so text will come below now */
+}
+
+.bucket-main-img{
+  width: 100%;
+  max-width: 700px;
+  height: 260px;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto;
+  border-radius: 20px; /* CORNERS ARE NOW ROUND */
+}
+
+.bucket-text h2{
+  font-size: 55px;
+  font-weight: 900;
+  color: #e11d2e;
+  margin: 15px 0 0 0;
+  font-family: 'Arial Black', Arial, sans-serif;
+}
+
+.bucket-text p{
+  font-size: 18px;
+  color: #333;
+  margin: 0;
+}
+
+/* 4 CARDS IMAGE */
+.food-img{
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+}
+
+/* MOBILE */
+@media (max-width: 576px){
+  .bucket-main-img{ height: 160px; border-radius: 15px; }
+  .bucket-text h2{ font-size: 38px; }
+  .food-img{ height: 140px; }
+}
+
+/* ===== ICE CREAM SHAKES BANNER ===== */
+.section-banner{
+  position: relative;
+  background: #fff;
+  padding: 30px 0 10px;
+  overflow: hidden;
+}
+.section-banner h2{
+  font-weight: 900;
+  font-size: 56px;
+  line-height: 0.9;
+  color: #e11d2e;
+  margin: 0;
+}
+.section-banner h2 span{
+  color: #2b2b2b;
+  display: block;
+}
+.section-banner p{
+  font-weight: 500;
+  color: #555;
+  margin-top: 5px;
+}
+.banner-side-img{
+  position: absolute;
+  top: 0;
+  width: 130px;
+  height: auto;
+}
+.left-img{ left: 8%; }
+.right-img{ right: 8%; }
+
+/* ===== FOOD CARD - 6 CARDS ===== */
+.food-card{
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  height: 100%;
+  transition: 0.3s;
+}
+.food-card:hover{
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+.food-img-box{
+  background: #e11d2e;
+  height: 230px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.food-img-box img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.food-body{
+  padding: 15px;
+}
+.food-body h5{
+  font-weight: 800;
+  font-size: 16px;
+  margin: 0 0 8px;
+}
+.food-body p{
+  font-size: 13px;
+  color: #666;
+  height: 40px;
+  overflow: hidden;
+}
+.price{
+  font-weight: 800;
+  font-size: 18px;
+}
+.add-btn{
+  background: #e11d2e;
+  color: #fff;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  font-size: 20px;
+  line-height: 1;
+}
+
+/* ===== MOBILE PAR ===== */
+@media (max-width: 576px){
+  .section-banner h2{ font-size: 36px; }
+  .banner-side-img{ width: 70px; }
+  .left-img{ left: 2%; }
+  .right-img{ right: 2%; }
+  .food-img-box{ height: 190px; }
+}
+
+/* ===== FLOATING BUTTONS - LEFT + RIGHT CORNER ===== */
+.float-btn{
+  position: fixed;
+  bottom: 20px;
+  z-index: 999;
+  width: 50px;
+  height: 50px;
+  border-radius: 50% !important;
+  background: #e11d2e !important;
+  color: #fff !important;
+  font-size: 20px;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  border: none;
+}
+
+/* BAAYEN WALA - SEARCH WALA */
+.float-search{
+  left: 20px;
+}
+
+/* DAAYEN WALA - TOP WALA */
+.float-top{
+  right: 20px;
+}
+
+/* MOUSE JANE PAR THODA BARA HO JAYE */
+.float-btn:hover{
+  background: #b31220 !important;
+  color: #fff !important;
+  transform: scale(1.1);
+}
+
+/* =====================================================
+   12. MOBILE RESPONSIVE - SAB KA EK JAGAH
+===================================================== */
+@media (max-width: 576px){
+  .arabic-banner h1{ font-size: 42px; }
+  .sando-banner img{ width: 70px; }
+  .sando-banner h1{ font-size: 38px; }
+  .sando-banner p{ font-size: 12px; }
+
+  .deals-banner img{ width: 90px; }
+  .deals-banner h1{ font-size: 36px; }
+  .deals-banner p{ font-size: 12px; }
+
+  .beverages-banner img{ height: 150px; }
+  .food-img{ height: 190px; }
+}
