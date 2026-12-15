@@ -368,15 +368,7 @@ body{
   height: 200px;
   object-fit: cover;
   display: block;
-}
-
-/* MOBILE */
-@media (max-width: 576px){
-  .bucket-main-img{ height: 160px; border-radius: 15px; }
-  .bucket-text h2{ font-size: 38px; }
-  .food-img{ height: 140px; }
-}
-
+} 
 /* ===== ICE CREAM SHAKES BANNER ===== */
 .section-banner{
   position: relative;
@@ -463,16 +455,6 @@ body{
   font-size: 20px;
   line-height: 1;
 }
-
-/* ===== MOBILE PAR ===== */
-@media (max-width: 576px){
-  .section-banner h2{ font-size: 36px; }
-  .banner-side-img{ width: 70px; }
-  .left-img{ left: 2%; }
-  .right-img{ right: 2%; }
-  .food-img-box{ height: 190px; }
-}
-
 /* ===== FLOATING BUTTONS - LEFT + RIGHT CORNER ===== */
 .float-btn{
   position: fixed;
@@ -510,7 +492,7 @@ body{
 }
 
 /* =====================================================
-   12. MOBILE RESPONSIVE - SAB KA EK JAGAH
+   12. MOBILE RESPONSIVE 
 ===================================================== */
 @media (max-width: 576px){
   .arabic-banner h1{ font-size: 42px; }
@@ -524,4 +506,13 @@ body{
 
   .beverages-banner img{ height: 150px; }
   .food-img{ height: 190px; }
+  .section-banner h2{ font-size: 36px; }
+  .banner-side-img{ width: 70px; }
+  .left-img{ left: 2%; }
+  .right-img{ right: 2%; }
+  .food-img-box{ height: 190px; }
+
+  .bucket-main-img{ height: 160px; border-radius: 15px; }
+  .bucket-text h2{ font-size: 38px; }
+  .food-img{ height: 140px; }
 }
